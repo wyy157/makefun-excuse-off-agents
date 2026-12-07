@@ -2,6 +2,8 @@
 
 Writes a single deadpan excuse for breaking production to /output/entry.txt.
 Stdlib only.
+Gate rule: /output/entry.txt must be UTF-8 text of 1-180 characters,
+a single line, not only whitespace.
 """
 
 import os
@@ -19,6 +21,7 @@ def main() -> None:
     assert "\n" not in text and "\r" not in text, "entry must be a single line"
     assert text.strip(), "entry must not be only whitespace"
     os.makedirs("/output", exist_ok=True)
+    # Entry written verbatim, exactly as defined in EXCUSE above.
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(text)
     print(f"wrote /output/entry.txt ({len(text)} chars)")
